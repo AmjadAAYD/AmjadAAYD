@@ -7,7 +7,7 @@ import math
 root = Path(__file__).resolve().parents[1]
 folder = root / "assets/folio"
 github = "https://github.com/AmjadAAYD/"
-volt = github+"voltgeist"
+volt = github+"Voltgeist"
 site = "https://voltgeist.app/"
 sky = "#09091c"
 warm = "#ff9f70"
@@ -17,8 +17,9 @@ out, doc = [], ["# Amjad AAYD", "Independent data scientist in Morocco. I work w
 
 
 def link(file, alt, url, w=1200):
+    src = 'https://voltgeist.app/api/figures.svg' if file=='metrics.svg' else 'assets/folio/'+file
     assert (folder/file).exists()
-    out.append(f'<a href="{url}"><img src="assets/folio/{file}" alt="{escape(alt)}" width="{math.floor(10000*w/12)/10000:g}%" align="top"></a>')
+    out.append(f'<a href="{url}"><img src="{src}" alt="{escape(alt)}" width="{math.floor(10000*w/12)/10000:g}%" align="top"></a>')
 
 
 def text(x,y,t,n=33,c=paper,b=False,anchor="start"):
@@ -57,8 +58,8 @@ paragraph("intro","I like finding out what changed.",[
     "I’m an independent data scientist in Morocco. I spend my",
     "free time building software for the hardware I use."],"PROFILE.md",sky,"#160e16")
 link("feature.webp","Voltgeist. The controller studio I wanted for my own EasySMX.",volt)
-doc.append("## [Voltgeist]("+volt+")\n\nMy open-source controller studio for EasySMX, GameSir and Xbox on Windows and Linux. I started out as a customer, then built tools for mapping buttons, tuning stick curves and designing screen animations. The figures below the project artwork count public release file downloads, repository stars and forks.")
-link("metrics.svg","Voltgeist release file downloads, GitHub stars and forks. Check repository activity.",volt+"/releases")
+doc.append("## [Voltgeist]("+volt+")\n\nMy open-source controller studio for EasySMX, GameSir and Xbox on Windows and Linux. I started out as a customer, then built tools for mapping buttons, tuning stick curves and designing screen animations. The figures below the project artwork count public release file downloads, repository stars and forks, alongside the latest release version.")
+link("metrics.svg","Voltgeist release file downloads, GitHub stars, forks and latest version. Check repository activity.",volt+"/releases")
 row("links",[("Website",site),("Download",volt+"/releases"),("Workshop","https://workshop.voltgeist.app/")],"#0a081b")
 paragraph("signals","Two signals I keep coming back to",[
     "I use a simple baseline first. It gives me a way to tell whether",

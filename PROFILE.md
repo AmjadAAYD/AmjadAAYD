@@ -6,11 +6,11 @@ Independent data scientist in Morocco. I work with time series, machine learning
 
 A tiny dip in a star’s light. A forecast that misses a hot day. A stick that moves too far when I barely touch it. I’m an independent data scientist in Morocco. I spend my free time building software for the hardware I use.
 
-## [Voltgeist](https://github.com/AmjadAAYD/voltgeist)
+## [Voltgeist](https://github.com/AmjadAAYD/Voltgeist)
 
-My open-source controller studio for EasySMX, GameSir and Xbox on Windows and Linux. I started out as a customer, then built tools for mapping buttons, tuning stick curves and designing screen animations. The figures below the project artwork count public release file downloads, repository stars and forks.
+My open-source controller studio for EasySMX, GameSir and Xbox on Windows and Linux. I started out as a customer, then built tools for mapping buttons, tuning stick curves and designing screen animations. The figures below the project artwork count public release file downloads, repository stars and forks, alongside the latest release version.
 
-[Website](https://voltgeist.app/) · [Download](https://github.com/AmjadAAYD/voltgeist/releases) · [Workshop](https://workshop.voltgeist.app/)
+[Website](https://voltgeist.app/) · [Download](https://github.com/AmjadAAYD/Voltgeist/releases) · [Workshop](https://workshop.voltgeist.app/)
 
 ## [Two signals I keep coming back to](PROFILE.md)
 
