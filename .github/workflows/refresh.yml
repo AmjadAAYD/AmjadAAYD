@@ -1,28 +1,30 @@
-name: Refresh profile telemetry
+name: Refresh profile figures
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: update-profile-figures
+  cancel-in-progress: false
 jobs:
   refresh:
+    if: github.repository == 'AmjadAAYD/AmjadAAYD' && github.ref == 'refs/heads/master'
+    timeout-minutes: 4
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Rebuild footer and page background
+      - name: Read published Voltgeist totals
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OUT: ${{ github.workspace }}
-        run: |
-          python tools/footer_hero.py
-          python tools/page_bg.py
-      - name: Commit if changed
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/metrics.py
+      - name: Update only the figures when they change
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || (git commit -m "chore: refresh telemetry" && git push)
+          git add assets/folio/metrics.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Voltgeist download and repository figures"
+            git push
+          fi
